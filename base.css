@@ -1,11 +1,16 @@
 @import url(./color.css);
 
+@view-transition {
+  navigation: auto;
+}
+
 /* Responsive layouts keep their intended text size, including wide tables.
    Use a percentage so browser zoom remains available. The host rule also
    covers components that load base.css inside a shadow root. */
 :where(html, :host) {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  scrollbar-gutter: stable;
 }
 
 /*
