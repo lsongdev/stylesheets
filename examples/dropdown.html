@@ -26,56 +26,57 @@
   </header>
 
   <main class="demo-main">
-    <p>
-      结构：<code class="demo-code">.dropdown &gt; .dropdown-toggle + .dropdown-content</code>。
-      触发器加 <code class="demo-code">data-dropdown="id"</code>，目标面板使用该 id；点击外部自动关闭。
-    </p>
-
+    <p>使用原生 <code>popovertarget</code> 与 <code>popover="auto"</code>，点击外部或按 Escape 关闭，无需 JavaScript 控制下拉。</p>
     <div class="demo-section">
-      <h2>基础下拉</h2>
+      <h2>基础下拉 / 图标按钮</h2>
       <div class="demo-row">
-        <div class="dropdown">
-          <button class="button button-primary dropdown-toggle" type="button" data-dropdown="drop-1">更多操作</button>
-          <div class="dropdown-content" id="drop-1">
-            <a class="dropdown-item" href="#">编辑</a>
-            <a class="dropdown-item" href="#">复制链接</a>
-            <div class="dropdown-separator"></div>
-            <a class="dropdown-item" href="#">删除</a>
-          </div>
+        <button class="button button-primary dropdown-toggle" type="button" popovertarget="drop-1">更多操作</button>
+        <div id="drop-1" class="dropdown-content" popover="auto">
+          <ul class="menu menu-list">
+            <li><a href="#edit">编辑</a></li>
+            <li><button class="menu-item" type="button" popovertarget="drop-1" popovertargetaction="hide">完成并关闭</button></li>
+            <li class="menu-separator" role="separator"></li>
+            <li><button class="menu-item" type="button" disabled>不可用操作</button></li>
+          </ul>
+        </div>
+        <button class="button button-ghost" type="button" aria-label="更多选项" popovertarget="drop-icon">…</button>
+        <div id="drop-icon" class="dropdown-content" popover="auto">
+          <ul class="menu menu-list">
+            <li><a href="#profile">个人资料</a></li>
+            <li><a href="#settings">设置</a></li>
+          </ul>
         </div>
       </div>
     </div>
-
     <div class="demo-section">
-      <h2>对齐方式（.dropdown.right / .dropdown.left）</h2>
-      <div class="demo-row">
-        <div class="dropdown right">
-          <button class="button button-secondary dropdown-toggle" type="button" data-dropdown="drop-2">右对齐</button>
-          <div class="dropdown-content" id="drop-2">
-            <a class="dropdown-item" href="#">选项一</a>
-            <a class="dropdown-item" href="#">选项二</a>
-          </div>
+      <h2>右对齐 / 左对齐（dropdown-start）</h2>
+      <div style="display:flex; justify-content:space-between; gap:8px">
+        <button class="button button-secondary" type="button" popovertarget="drop-start">左对齐</button>
+        <div id="drop-start" class="dropdown-content dropdown-start" popover="auto">
+          <ul class="menu menu-list"><li><a href="#one">选项一</a></li><li><a href="#two">选项二</a></li></ul>
         </div>
-        <div class="dropdown left">
-          <button class="button button-secondary dropdown-toggle" type="button" data-dropdown="drop-3">左对齐</button>
-          <div class="dropdown-content" id="drop-3">
-            <a class="dropdown-item" href="#">选项一</a>
-            <a class="dropdown-item" href="#">选项二</a>
-          </div>
+        <button class="button button-secondary" type="button" popovertarget="drop-end">右对齐</button>
+        <div id="drop-end" class="dropdown-content" popover="auto">
+          <ul class="menu menu-list"><li><a href="#one">选项一</a></li><li><a href="#two">选项二</a></li></ul>
         </div>
       </div>
+      <p>支持 CSS 锚点定位的浏览器会跟随触发器，空间不足时尝试翻转；仅支持 Popover 的浏览器回退到居中浮层。</p>
     </div>
-
     <div class="demo-section">
-      <h2>带图标的分隔列表</h2>
-      <div class="dropdown">
-        <button class="button button-secondary dropdown-toggle" type="button" data-dropdown="drop-4">用户菜单</button>
-        <div class="dropdown-content" id="drop-4">
-          <a class="dropdown-item" href="#">👤 个人资料</a>
-          <a class="dropdown-item" href="#">⚙️ 设置</a>
-          <div class="dropdown-separator"></div>
-          <a class="dropdown-item" href="#">🚪 退出登录</a>
-        </div>
+      <h2>任意内容：搜索面板</h2>
+      <button class="button button-secondary" type="button" popovertarget="drop-search">搜索</button>
+      <div id="drop-search" class="dropdown-content dropdown-start" popover="auto" style="--dropdown-padding:12px">
+        <label for="dropdown-query">关键词</label>
+        <input id="dropdown-query" class="input" type="search" placeholder="搜索内容">
+        <button class="button" type="button" popovertarget="drop-search" popovertargetaction="hide">关闭</button>
+      </div>
+    </div>
+    <div class="demo-section">
+      <h2>屏幕下边缘</h2>
+      <p>触发器固定在右下角，验证锚点定位的向上翻转。</p>
+      <button class="button button-secondary" style="position:fixed; bottom:12px; right:12px" type="button" popovertarget="drop-edge">边缘测试</button>
+      <div id="drop-edge" class="dropdown-content" popover="auto">
+        <ul class="menu menu-list"><li><a href="#edge-one">选项一</a></li><li><a href="#edge-two">选项二</a></li><li><a href="#edge-three">选项三</a></li></ul>
       </div>
     </div>
   </main>

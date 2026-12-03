@@ -8,7 +8,6 @@
   list-style-type: none;
   flex-grow: 1;
   white-space: nowrap;
-  z-index: 999;
 }
 
 .menu::-webkit-scrollbar {
@@ -64,7 +63,7 @@
   margin: 6px 2px;
 }
 
-/* Dropdown & Context Menu shared styles */
+/* Legacy floating menus: use dropdown.css and .menu-list for new panels. */
 .menu-dropdown,
 .menu-context {
   display: none;
@@ -218,7 +217,7 @@ button.menu-heading[aria-expanded="false"]::after {
   background: var(--color-primary);
 }
 
-/* Submenu (horizontal) */
+/* Legacy hover submenu (new horizontal submenus use native popovers). */
 .menu-horizontal li > ul {
   display: none;
   position: absolute;
@@ -238,4 +237,64 @@ button.menu-heading[aria-expanded="false"]::after {
 /* Horizontal menu dropdown on hover */
 .menu-horizontal li:hover > ul {
   display: block;
+}
+
+/* Compact action list, independent of its container or visibility mechanism. */
+.menu-list {
+  flex-direction: column;
+  flex-grow: 0;
+  gap: 2px;
+  white-space: normal;
+}
+
+.menu-list > li { list-style: none; }
+
+.menu-list :is(a, button.menu-item) {
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+  padding: var(--menu-item-padding, 8px 12px);
+  border: 0;
+  border-radius: var(--radius-sm);
+  font: inherit;
+  font-size: var(--menu-item-font-size, 14px);
+  text-align: start;
+  text-decoration: none;
+  color: var(--menu-item-color, var(--color-text));
+  background: var(--menu-item-bg, transparent);
+  cursor: pointer;
+}
+
+.menu-list :is(a, button.menu-item):hover,
+.menu-list :is(a, button.menu-item):focus-visible {
+  color: var(--menu-item-hover-color, var(--color-text));
+  background: var(--menu-item-hover-bg, var(--color-surface-subtle));
+}
+
+.menu-list :is(a, button.menu-item):focus-visible {
+  outline: 2px solid var(--color-focus);
+  outline-offset: -2px;
+}
+
+.menu-list :is(.menu-item-active, .menu-active) > :is(a, button.menu-item),
+.menu-list :is(a, button.menu-item):is(.menu-item-active, [aria-current="page"]) {
+  color: var(--menu-item-active-color, var(--color-text));
+  background: var(--menu-item-active-bg, color-mix(in srgb, var(--color-primary) 14%, transparent));
+  font-weight: 500;
+}
+
+.menu-list button.menu-item:disabled {
+  color: var(--color-text-disabled);
+  background: transparent;
+  cursor: not-allowed;
+}
+
+.menu-separator {
+  flex: none;
+  height: var(--border-width);
+  margin: 4px 0;
+  background: var(--color-border);
 }

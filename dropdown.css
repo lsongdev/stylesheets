@@ -1,13 +1,74 @@
+@import url(./base.css);
+
+/*
+ * Native dropdown: button[popovertarget] + .dropdown-content[popover].
+ * The browser owns visibility and light dismissal. Use a .menu inside the
+ * panel for actions, or put arbitrary content in it.
+ */
+.dropdown-content[popover] {
+  box-sizing: border-box;
+  position: fixed;
+  inset: 0;
+  margin: auto;
+  width: max-content;
+  min-width: min(var(--dropdown-width, 180px), calc(100vw - 16px));
+  max-width: calc(100vw - 16px);
+  max-height: calc(100dvh - 16px);
+  padding: var(--dropdown-padding, 4px);
+  overflow: auto;
+  color: var(--dropdown-color, var(--color-text));
+  background: var(--dropdown-surface, var(--color-surface));
+  border: var(--border-width) solid var(--dropdown-border, var(--color-border));
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgb(var(--shadow-color) / 15%);
+}
+
+@supports (position-area: block-end span-inline-start) {
+  .dropdown-content[popover] {
+    /* popovertarget supplies the implicit anchor, independently for each menu. */
+    inset: auto;
+    margin: var(--dropdown-gap, 4px);
+    position-area: block-end span-inline-start;
+    justify-self: end;
+    align-self: start;
+    position-try-fallbacks: flip-block, flip-inline, flip-block flip-inline;
+  }
+
+  .dropdown-content[popover].dropdown-start {
+    position-area: block-end span-inline-end;
+    justify-self: start;
+  }
+}
+
+/* Optional arrow: plain text, icon and ellipsis buttons need no special class. */
+.dropdown-toggle[popovertarget] {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.dropdown-toggle[popovertarget]::after {
+  content: "";
+  width: 5px;
+  height: 5px;
+  margin-inline-start: 4px;
+  border-inline-end: 1.5px solid currentColor;
+  border-block-end: 1.5px solid currentColor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* Legacy class-toggle dropdowns: keep existing consumers working while
+ * the examples and new consumers use the native popover contract. */
 .dropdown {
   position: relative;
   display: inline-block;
 }
 
-.dropdown-content {
+.dropdown-content:not([popover]) {
   display: none;
   position: absolute;
   right: 0;
-  background-color: #ffffff;
+  background-color: var(--color-surface);
   min-width: 200px;
   box-shadow: 0 8px 16px rgba(0,0,0,0.1);
   z-index: 1000;
@@ -17,8 +78,8 @@
   margin-top: 4px;
 }
 
-.dropdown-content a {
-  color: #374151;
+.dropdown-content:not([popover]) a {
+  color: var(--color-text);
   padding: 12px 16px;
   text-decoration: none;
   display: block;
@@ -26,48 +87,48 @@
   transition: background-color 0.2s;
 }
 
-.dropdown-content a:hover {
-  background-color: #f3f4f6;
+.dropdown-content:not([popover]) a:hover {
+  background-color: var(--color-surface-subtle);
 }
 
-.dropdown-content.show {
+.dropdown-content:not([popover]).show {
   display: block;
 }
 
-.dropdown-toggle {
+.dropdown-toggle:not([popovertarget]) {
   cursor: pointer;
   display: flex;
   align-items: center;
   gap: 4px;
 }
 
-.dropdown-toggle::after {
+.dropdown-toggle:not([popovertarget])::after {
   content: '▼';
   font-size: 0.6em;
   margin-left: 4px;
 }
 
 /* Right-aligned dropdown */
-.dropdown.right .dropdown-content {
+.dropdown.right .dropdown-content:not([popover]) {
   right: 0;
   left: auto;
 }
 
 /* Left-aligned dropdown */
-.dropdown.left .dropdown-content {
+.dropdown.left .dropdown-content:not([popover]) {
   left: 0;
   right: auto;
 }
 
 /* Dropdown with icons */
-.dropdown-content .dropdown-item {
+.dropdown-content:not([popover]) .dropdown-item {
   display: flex;
   align-items: center;
   gap: 8px;
 }
 
-.dropdown-content .dropdown-separator {
+.dropdown-content:not([popover]) .dropdown-separator {
   height: 1px;
-  background-color: #e5e7eb;
+  background-color: var(--color-border);
   margin: 4px 0;
 }

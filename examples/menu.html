@@ -16,7 +16,7 @@
   <header class="demo-header">
     <div>
       <h1>菜单</h1>
-      <p class="demo-subtitle">menu.css — 横向 / 纵向菜单、按钮下拉与右键菜单</p>
+      <p class="demo-subtitle">menu.css — 横向 / 纵向菜单与通用操作列表</p>
     </div>
     <div class="demo-toolbar" role="group" aria-label="主题">
       <button class="button button-small" type="button" data-set-theme="light">亮色</button>
@@ -28,23 +28,12 @@
 
   <main class="demo-main">
     <div class="demo-section">
-      <h2>横向菜单（.menu.menu-horizontal，悬停展开子菜单）</h2>
+      <h2>横向菜单（.menu.menu-horizontal）</h2>
       <nav class="navbar">
         <ul class="menu menu-horizontal">
           <li class="menu-item-active"><a href="#">首页</a></li>
-          <li><a href="#">产品</a>
-            <ul>
-              <li><a href="#">企业版</a></li>
-              <li><a href="#">专业版</a></li>
-              <li><a href="#">免费版</a></li>
-            </ul>
-          </li>
-          <li><a href="#">文档</a>
-            <ul>
-              <li><a href="#">快速上手</a></li>
-              <li><a href="#">组件参考</a></li>
-            </ul>
-          </li>
+          <li><a href="#products">产品</a></li>
+          <li><a href="#docs">文档</a></li>
           <li><a href="#">关于</a></li>
         </ul>
       </nav>
@@ -84,47 +73,19 @@
     </div>
 
     <div class="demo-section">
-      <h2>按钮下拉（.menu-dropdown）</h2>
-      <div class="relative" style="display: inline-block">
-        <button class="button button-primary" type="button" data-menu="menu-1">操作 <i class="fas fa-caret-down" aria-hidden="true"></i></button>
-        <ul class="menu-dropdown" id="menu-1">
-          <li><a href="#">查看详情</a></li>
-          <li><a href="#">编辑</a></li>
-          <li><a href="#">导出</a></li>
+      <h2>紧凑操作列表（.menu.menu-list）</h2>
+      <div class="card" style="max-width: 240px">
+        <ul class="menu menu-list">
+          <li class="menu-item-active"><a href="#current">当前页面</a></li>
+          <li><button class="menu-item" type="button">编辑</button></li>
+          <li class="menu-separator" role="separator"></li>
+          <li><button class="menu-item" type="button" disabled>不可用操作</button></li>
         </ul>
       </div>
-      <p class="text-sm muted" style="margin-bottom:0">触发器加 <code class="demo-code">data-menu="id"</code>，列表切换 <code class="demo-code">.menu-open</code>。</p>
-    </div>
-
-    <div class="demo-section">
-      <h2>右键菜单（.menu-context）</h2>
-      <div class="demo-visual" id="context-zone" style="min-height: 160px">
-        <p style="margin:0">在此区域内右键查看菜单。</p>
-      </div>
-      <ul class="menu-context" id="menu-ctx">
-        <li><a href="#">刷新</a></li>
-        <li><a href="#">复制</a></li>
-        <li><a href="#">重命名</a></li>
-        <li><a href="#">删除</a></li>
-      </ul>
+      <p>同一份菜单内容可以直接显示，也可以放入 <a href="dropdown.html">Dropdown 浮层</a>。</p>
     </div>
   </main>
 
   <script src="./demo.js"></script>
-  <script>
-    (function () {
-      var zone = document.getElementById('context-zone');
-      var menu = document.getElementById('menu-ctx');
-      zone.addEventListener('contextmenu', function (event) {
-        event.preventDefault();
-        menu.style.top = event.pageY + 'px';
-        menu.style.left = event.pageX + 'px';
-        menu.classList.add('menu-open');
-      });
-      document.addEventListener('click', function () {
-        menu.classList.remove('menu-open');
-      });
-    })();
-  </script>
 </body>
 </html>

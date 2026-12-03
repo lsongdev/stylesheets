@@ -47,3 +47,11 @@
 - `demo.css` — 演示页共用的头部、区块、色板、代码块样式。
 - `demo.js` — 主题切换、下拉 / 子菜单展开、页面向演示中心上报当前页。
 - `navigation.js` — 演示中心的侧边栏控制（折叠、高亮当前页）。
+
+## Menu and Dropdown
+
+- `menu.css`: menu content and layout. Use `menu menu-list` for compact action lists, with links, `button.menu-item`, and `menu-separator`.
+- `dropdown.css`: native floating panels. Use a button with `popovertarget="id"` and a panel with `id="id" class="dropdown-content" popover="auto"`. Optional `dropdown-toggle` adds a chevron; `dropdown-start` aligns the panel to the inline start. The panel may contain a menu or other content. No JavaScript is required for opening, light dismissal, or Escape.
+- `details.css`: in-flow disclosure, not floating menus.
+
+Anchor positioning and flip fallbacks require browser support. A browser with Popover but no anchor positioning shows the panel centered. Existing class-toggle dropdowns and menu dropdown/context selectors remain temporarily available for existing consumers; new examples use the native contract. Context menus triggered by a pointer event still require application behavior.
