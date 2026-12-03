@@ -63,8 +63,7 @@
   margin: 6px 2px;
 }
 
-/* Legacy floating menus: use dropdown.css and .menu-list for new panels. */
-.menu-dropdown,
+/* Context menu: pointer-triggered positioning remains a separate contract. */
 .menu-context {
   display: none;
   min-width: 200px;
@@ -77,18 +76,8 @@
   border: 1px solid var(--menu-border, var(--color-border));
 }
 
-.menu-dropdown.menu-open,
 .menu-context.menu-open {
   display: block;
-}
-
-/* Dropdown Menu (triggered by button) */
-.menu-dropdown {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 4px;
-  z-index: 1001;
 }
 
 /* Context Menu (right-click) */
@@ -215,28 +204,6 @@ button.menu-heading[aria-expanded="false"]::after {
   line-height: 18px;
   color: var(--color-on-primary);
   background: var(--color-primary);
-}
-
-/* Legacy hover submenu (new horizontal submenus use native popovers). */
-.menu-horizontal li > ul {
-  display: none;
-  position: absolute;
-  top: 100%;
-  left: 0;
-  min-width: 200px;
-  margin: 0;
-  padding: 8px 0;
-  list-style-type: none;
-  background: var(--menu-surface, var(--color-surface));
-  box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
-  border-radius: 8px;
-  z-index: 1001;
-  border: 1px solid var(--menu-border, var(--color-border));
-}
-
-/* Horizontal menu dropdown on hover */
-.menu-horizontal li:hover > ul {
-  display: block;
 }
 
 /* Compact action list, independent of its container or visibility mechanism. */

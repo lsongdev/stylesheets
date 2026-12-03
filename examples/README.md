@@ -25,7 +25,7 @@
 | 表单 | `form.html` | form.css 字段分组、帮助/错误文本、内联表单 |
 | 表单 | `checkbox.html` | switch.css 开关组件 |
 | 导航 | `navigation.html` | navbar.css 导航栏 |
-| 导航 | `menu.html` | menu.css 横向 / 纵向菜单、下拉与右键菜单 |
+| 导航 | `menu.html` | menu.css 横向 / 纵向菜单与通用操作列表 |
 | 导航 | `dropdown.html` | dropdown.css 下拉菜单 |
 | 展示 | `card.html` | card.css 卡片 |
 | 展示 | `list.html` | list.css 列表行 |
@@ -45,7 +45,7 @@
 ## 演示基础设施
 
 - `demo.css` — 演示页共用的头部、区块、色板、代码块样式。
-- `demo.js` — 主题切换、下拉 / 子菜单展开、页面向演示中心上报当前页。
+- `demo.js` — 主题切换、纵向菜单分组展开、页面向演示中心上报当前页。
 - `navigation.js` — 演示中心的侧边栏控制（折叠、高亮当前页）。
 
 ## Menu and Dropdown
@@ -54,4 +54,4 @@
 - `dropdown.css`: native floating panels. Use a button with `popovertarget="id"` and a panel with `id="id" class="dropdown-content" popover="auto"`. Optional `dropdown-toggle` adds a chevron; `dropdown-start` aligns the panel to the inline start. The panel may contain a menu or other content. No JavaScript is required for opening, light dismissal, or Escape.
 - `details.css`: in-flow disclosure, not floating menus.
 
-Anchor positioning and flip fallbacks require browser support. A browser with Popover but no anchor positioning shows the panel centered. Existing class-toggle dropdowns and menu dropdown/context selectors remain temporarily available for existing consumers; new examples use the native contract. Context menus triggered by a pointer event still require application behavior.
+Anchor positioning and flip fallbacks require browser support. A browser with Popover but no anchor positioning shows the panel centered. The previous `.dropdown-content.show`, `.dropdown-item`, `.dropdown-separator`, `.menu-dropdown.menu-open`, and horizontal hover submenu selectors have been removed. Migrate triggers to `popovertarget`, panels to `popover="auto"`, and actions to `.menu.menu-list` with `.menu-item` / `.menu-separator`. The separate pointer-triggered `.menu-context.menu-open` contract and Sidebar's vertical menu/group/flyout styles are unchanged. Context menus triggered by a pointer event still require application behavior.

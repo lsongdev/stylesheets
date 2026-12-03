@@ -1,5 +1,5 @@
 /* Shared behaviors for the CSS Components example pages.
-   Handles: explicit theme switching, dropdowns, and collapsible menu groups. */
+   Handles: explicit theme switching and collapsible menu groups. */
 (function () {
   'use strict';
 
@@ -47,38 +47,6 @@
     var expanded = heading.getAttribute('aria-expanded') !== 'true';
     heading.setAttribute('aria-expanded', String(expanded));
     list.hidden = !expanded;
-  });
-
-  /* Dropdowns (dropdown.css) */
-  document.addEventListener('click', function (event) {
-    var trigger = event.target.closest('[data-dropdown]');
-    if (trigger) {
-      event.preventDefault();
-      var menu = document.getElementById(trigger.getAttribute('data-dropdown'));
-      if (menu) menu.classList.toggle('show');
-      return;
-    }
-    if (!event.target.closest('.dropdown')) {
-      document.querySelectorAll('.dropdown-content.show').forEach(function (m) {
-        m.classList.remove('show');
-      });
-    }
-  });
-
-  /* Menu dropdowns / context menus (menu.css) */
-  document.addEventListener('click', function (event) {
-    var trigger = event.target.closest('[data-menu]');
-    if (trigger) {
-      event.stopPropagation();
-      var menu = document.getElementById(trigger.getAttribute('data-menu'));
-      if (menu) menu.classList.toggle('menu-open');
-      return;
-    }
-    if (!event.target.closest('.menu-dropdown, .menu-context')) {
-      document.querySelectorAll('.menu-dropdown.menu-open, .menu-context.menu-open').forEach(function (m) {
-        m.classList.remove('menu-open');
-      });
-    }
   });
 
   /* Report page name to the parent hub so it can highlight the active menu item. */

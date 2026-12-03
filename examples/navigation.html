@@ -71,11 +71,14 @@
         <a class="navbar-brand" href="#">Brand</a>
         <ul class="menu menu-horizontal">
           <li class="menu-item-active"><a href="#">首页</a></li>
-          <li><a href="#">产品</a>
-            <ul>
-              <li><a href="#">企业版</a></li>
-              <li><a href="#">专业版</a></li>
-            </ul>
+          <li>
+            <button class="button button-ghost dropdown-toggle" type="button" popovertarget="nav-products">产品</button>
+            <div id="nav-products" class="dropdown-content dropdown-start" popover="auto">
+              <ul class="menu menu-list">
+                <li><a href="#">企业版</a></li>
+                <li><a href="#">专业版</a></li>
+              </ul>
+            </div>
           </li>
           <li><a href="#">定价</a></li>
         </ul>
